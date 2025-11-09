@@ -17,8 +17,8 @@ public class AdministradorService extends UsuarioService<AdministradorModel> {
     }
 
     @Override
-    public AdministradorModel add(AdministradorModel admin) {
+    public AdministradorModel save(AdministradorModel admin) {
         admin.setTipoUsuario(TipoUsuario.ADMIN);
-        return super.add(admin);
+        return super.save(admin);
     }
 }

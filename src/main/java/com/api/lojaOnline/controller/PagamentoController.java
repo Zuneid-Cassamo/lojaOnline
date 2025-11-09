@@ -8,7 +8,7 @@ import com.api.lojaOnline.model.PagamentoModel;
 import com.api.lojaOnline.service.PagamentoService;
 
 @RestController
-@RequestMapping("/pagamentos")
+@RequestMapping("/lojaOnline/pagamentos")
 public class PagamentoController {
 
     @Autowired

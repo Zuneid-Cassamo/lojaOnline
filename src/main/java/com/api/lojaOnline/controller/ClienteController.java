@@ -14,7 +14,7 @@ import com.api.lojaOnline.model.ClienteModel;
 import com.api.lojaOnline.service.ClienteService;
 
 @RestController
-@RequestMapping("/cliente")
+@RequestMapping("/lojaOnline/cliente")
 public class ClienteController {
     
     private final ClienteService clienteService;
@@ -25,20 +25,20 @@ public class ClienteController {
 
     // add
     @PostMapping
-    public ClienteModel add(@RequestBody ClienteModel clienteModel) {
-        return clienteService.add(clienteModel);
+    public ClienteModel save(@RequestBody ClienteModel clienteModel) {
+        return clienteService.save(clienteModel);
     }
 
     // list
     @GetMapping
-    public List<ClienteModel> listAll() {
-        return clienteService.listAll();
+    public List<ClienteModel> findAll() {
+        return clienteService.findAll();
     }
 
     // list by Id
     @GetMapping("/{id}")
-    public ClienteModel listById(@PathVariable Long id) {
-        return clienteService.listById(id);
+    public ClienteModel findById(@PathVariable Long id) {
+        return clienteService.findById(id);
     }
 
     // deletar

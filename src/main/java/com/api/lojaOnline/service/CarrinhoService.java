@@ -14,6 +14,7 @@ import com.api.lojaOnline.repository.ClienteRepository;
 import com.api.lojaOnline.repository.ProdutoRepository;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -33,7 +34,7 @@ public class CarrinhoService {
     }
 
     // 🔹 Obter carrinho de um cliente (cria um novo se não existir)
-    public CarrinhoModel buscarPorCliente(Long clienteId) {
+    public CarrinhoModel findCarrinho(Long clienteId) {
         ClienteModel cliente = clienteRepository.findById(clienteId)
                 .orElseThrow(() -> new EntityNotFoundException("Cliente não encontrado"));
 
@@ -45,7 +46,12 @@ public class CarrinhoService {
                 });
     }
 
-    // 🔹 Adicionar produto ao carrinho 🔹 Adicionar item ao carrinho
+    // Listar todos os carrinhos
+    public List<CarrinhoModel> findAll() {
+        return carrinhoRepository.findAll();
+    }
+
+    //  Adicionar produto ao carrinho, Adicionar item ao carrinho
     @Transactional
     public Map<String, Object> adicionarItem(Long clienteId, ItemCarrinhoModel itemRecebido) {
         if (itemRecebido == null || itemRecebido.getProduto() == null
@@ -53,7 +59,7 @@ public class CarrinhoService {
             throw new IllegalArgumentException("Envie 'produto.id' no corpo do item.");
         }
 
-        CarrinhoModel carrinho = buscarPorCliente(clienteId);
+        CarrinhoModel carrinho = findCarrinho(clienteId);
 
         Long produtoId = itemRecebido.getProduto().getId();
         ProdutoModel produto = produtoRepository.findById(produtoId)
@@ -71,6 +77,7 @@ public class CarrinhoService {
         if (existente.isPresent()) {
             ItemCarrinhoModel item = existente.get();
             item.setQuantidade(item.getQuantidade() + quantidadeParaAdicionar);
+            item.calcularSubtotal();
             existed = true;
         } else {
             ItemCarrinhoModel novo = new ItemCarrinhoModel();
@@ -90,10 +97,10 @@ public class CarrinhoService {
     }
 
 
-    // 🔹 Remover produto do carrinho
+    //  Remover produto do carrinho
     @Transactional
     public CarrinhoModel removerProduto(Long clienteId, Long produtoId) {
-        CarrinhoModel carrinho = buscarPorCliente(clienteId);
+        CarrinhoModel carrinho = findCarrinho(clienteId);
 
         carrinho.getItensCarrinho().removeIf(
                 item -> item.getProduto().getId().equals(produtoId)
@@ -103,25 +110,27 @@ public class CarrinhoService {
         return carrinhoRepository.save(carrinho);
     }
 
-    // 🔹 Atualizar quantidade de um produto
-    @Transactional
+    /* Corrigir Bug de Atualizar quantidade de um Produto Manualmente
+    //  Atualizar quantidade de um produto
     public CarrinhoModel atualizarQuantidade(Long clienteId, Long produtoId, int novaQuantidade) {
-        CarrinhoModel carrinho = buscarPorCliente(clienteId);
+        CarrinhoModel carrinho = findCarrinho(clienteId);
 
         carrinho.getItensCarrinho().forEach(item -> {
             if (item.getProduto().getId().equals(produtoId)) {
+                item.calcularSubtotal();
                 item.setQuantidade(novaQuantidade);
             }
         });
-
-        //carrinho.setValorTotal(carrinho.calcularTotal());
+    
+        carrinho.calcularTotal();
         return carrinhoRepository.save(carrinho);
     }
+    */
 
-    // 🔹 Limpar carrinho
+    // Limpar carrinho
     @Transactional
     public CarrinhoModel limparCarrinho(Long clienteId) {
-        CarrinhoModel carrinho = buscarPorCliente(clienteId);
+        CarrinhoModel carrinho = findCarrinho(clienteId);
         carrinho.getItensCarrinho().clear();
         //carrinho.setValorTotal(0.0);
         return carrinhoRepository.save(carrinho);

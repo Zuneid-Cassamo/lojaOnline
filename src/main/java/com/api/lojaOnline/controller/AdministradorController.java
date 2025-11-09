@@ -14,7 +14,7 @@ import com.api.lojaOnline.model.AdministradorModel;
 import com.api.lojaOnline.service.AdministradorService;
 
 @RestController
-@RequestMapping("/admin")
+@RequestMapping("/lojaOnline/admin")
 public class AdministradorController {
 
     private final AdministradorService administradorService;
@@ -22,25 +22,22 @@ public class AdministradorController {
     public AdministradorController(AdministradorService administradorService) {
         this.administradorService = administradorService;
     }
-    // add
+
     @PostMapping
-    public AdministradorModel add(@RequestBody AdministradorModel administradorModel) {
-        return administradorService.add(administradorModel);
+    public AdministradorModel save(@RequestBody AdministradorModel administradorModel) {
+        return administradorService.save(administradorModel);
     }
 
-    // list
     @GetMapping
-    public List<AdministradorModel> listAll() {
-        return administradorService.listAll();
+    public List<AdministradorModel> findAll() {
+        return administradorService.findAll();
     }
 
-    // list by Id
     @GetMapping("/{id}")
-    public AdministradorModel listById(@PathVariable Long id) {
-        return administradorService.listById(id);
+    public AdministradorModel findById(@PathVariable Long id) {
+        return administradorService.findById(id);
     }
 
-    // deletar
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         administradorService.delete(id);

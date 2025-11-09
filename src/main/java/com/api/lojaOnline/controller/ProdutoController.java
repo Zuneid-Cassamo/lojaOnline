@@ -14,7 +14,7 @@ import com.api.lojaOnline.model.ProdutoModel;
 import com.api.lojaOnline.service.ProdutoService;
 
 @RestController
-@RequestMapping("/produto")
+@RequestMapping("/lojaOnline/produto")
 public class ProdutoController {
     
     private final ProdutoService produtoService;

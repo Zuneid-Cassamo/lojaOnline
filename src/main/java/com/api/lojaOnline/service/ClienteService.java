@@ -21,10 +21,10 @@ public class ClienteService extends UsuarioService<ClienteModel>{
     }
 
     @Override
-    public ClienteModel add(ClienteModel cliente) {
+    public ClienteModel save(ClienteModel cliente) {
         cliente.setTipoUsuario(TipoUsuario.CLIENTE);
         // Salva o cliente PELA PRIMEIRA VEZ (a senha deve ser criptografada aqui ou em super.add)
-        ClienteModel novoClienteSalvo = super.add(cliente); 
+        ClienteModel novoClienteSalvo = super.save(cliente); 
         // 2. Lógica Específica do Cliente (Criação do Carrinho)
         CarrinhoModel carrinho = new CarrinhoModel();
         // O cliente deve ser o que acabou de ser salvo, para garantir que tem o ID.

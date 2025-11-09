@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/pedido")
+@RequestMapping("/lojaOnline/pedido")
 public class PedidoController {
 
     private final PedidoService pedidoService;

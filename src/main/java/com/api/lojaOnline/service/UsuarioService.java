@@ -12,15 +12,15 @@ import lombok.RequiredArgsConstructor;
 public abstract class UsuarioService<T extends UsuarioModel> {
     private final JpaRepository<T, Long> repository;
 
-    public T add(T usuario) {
+    public T save(T usuario) {
         return repository.save(usuario);
     }
 
-    public List<T> listAll() {
+    public List<T> findAll() {
         return repository.findAll();
     }
 
-    public T listById(Long id) {
+    public T findById(Long id) {
         return repository.findById(id).orElse(null);
     }
 
