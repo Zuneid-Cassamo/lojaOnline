@@ -2,6 +2,8 @@ package com.api.lojaOnline.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -10,6 +12,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.api.lojaOnline.controller.request.ProdutoRequest;
+import com.api.lojaOnline.controller.response.ProdutoResponse;
+import com.api.lojaOnline.mapper.ProdutoMapper;
 import com.api.lojaOnline.model.ProdutoModel;
 import com.api.lojaOnline.service.ProdutoService;
 
@@ -23,27 +28,35 @@ public class ProdutoController {
         this.produtoService = produtoService;
     }
 
-    // Adicionar Produto
     @PostMapping
-    public ProdutoModel add(@RequestBody ProdutoModel produto) {
-        return produtoService.add(produto);
+    public ResponseEntity<ProdutoResponse> add(@RequestBody ProdutoRequest produto) {
+        ProdutoModel newProduto = ProdutoMapper.toProduto(produto);
+        ProdutoModel savedProduto = produtoService.add(newProduto);
+        ProdutoResponse produtoResponse = ProdutoMapper.toProdutoResponse(savedProduto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(produtoResponse);
     }
 
-    // Listar todos produtos
     @GetMapping
-    public List<ProdutoModel> listAll() {
-        return produtoService.listAll();
+    public ResponseEntity<List<ProdutoResponse>> listAll() {
+        List<ProdutoResponse> produto = produtoService.listAll()
+                                .stream()
+                                .map(ProdutoMapper::toProdutoResponse)
+                                .toList();
+
+        return ResponseEntity.ok(produto);
     }
 
-    // Listar por ID
     @GetMapping("/{id}")
-    public ProdutoModel listById(@PathVariable Long id) {
-        return produtoService.listById(id);
+    public ResponseEntity<ProdutoResponse> listById(@PathVariable Long id) {
+        return produtoService.listById(id)
+            .map(produto -> ResponseEntity.ok(ProdutoMapper.toProdutoResponse(produto)))
+            .orElse(ResponseEntity.notFound().build());
     }
 
-    // Deletar
     @DeleteMapping("/{id}")
-    public void delete(@PathVariable Long id) {
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
         produtoService.delete(id);
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

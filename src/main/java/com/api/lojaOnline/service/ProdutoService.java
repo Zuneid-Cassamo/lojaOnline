@@ -1,6 +1,7 @@
 package com.api.lojaOnline.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -26,8 +27,8 @@ public class ProdutoService {
     }
 
     // Listar por ID
-    public ProdutoModel listById(Long id) {
-        return produtoRepository.findById(id).orElse(null);
+    public Optional<ProdutoModel> listById(Long id) {
+        return produtoRepository.findById(id);
     }
 
     // Deletar
